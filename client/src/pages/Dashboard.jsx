@@ -5,7 +5,7 @@ const items = [
   { label: 'Log in, log out and stay signed in', done: true },
   { label: 'Invite-only signup with admin and member roles', done: true },
   { label: 'Add templates with prompt, link, screenshot and code', done: true },
-  { label: 'Browse by category and search', done: false },
+  { label: 'Browse by category, search, save favorites and copy prompts', done: true },
   { label: 'Live previews and the template playground', done: false },
 ];
 

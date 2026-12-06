@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../supabase.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ALLOWED_IMAGES, LIMITS, isHttpUrl, parseTags, screenshotUrl } from '../lib/templates.js';
+import { buildTree, fetchCategories } from '../lib/categories.js';
 
 const inputCls =
   'w-full rounded-md border border-rule bg-surface px-3 py-2.5 text-base placeholder:text-muted focus:border-accent';
@@ -40,12 +41,7 @@ export default function TemplateForm({ template }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    supabase
-      .from('categories')
-      .select('id, name')
-      .is('parent_id', null)
-      .order('sort_order')
-      .then(({ data }) => setCategories(data ?? []));
+    fetchCategories().then((rows) => setCategories(buildTree(rows))).catch(() => {});
   }, []);
 
   useEffect(() => () => {
@@ -146,9 +142,18 @@ export default function TemplateForm({ template }) {
       <Row id="category" label="Category">
         <select id="category" className={inputCls} value={form.category_id} onChange={set('category_id')} required>
           <option value="">Choose a category</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>{c.name}</option>
-          ))}
+          {categories.map((p) =>
+            p.children.length === 0 ? (
+              <option key={p.id} value={p.id}>{p.name}</option>
+            ) : (
+              <optgroup key={p.id} label={p.name}>
+                <option value={p.id}>{p.name} (general)</option>
+                {p.children.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name}</option>
+                ))}
+              </optgroup>
+            )
+          )}
         </select>
       </Row>
 

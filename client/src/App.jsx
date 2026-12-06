@@ -5,6 +5,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Templates from './pages/Templates.jsx';
+import TemplateDetail from './pages/TemplateDetail.jsx';
 import NewTemplate from './pages/NewTemplate.jsx';
 import EditTemplate from './pages/EditTemplate.jsx';
 import Members from './pages/Members.jsx';
@@ -23,6 +24,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="templates" element={<Templates />} />
           <Route path="templates/new" element={<NewTemplate />} />
+          <Route path="templates/:id" element={<TemplateDetail />} />
           <Route path="templates/:id/edit" element={<EditTemplate />} />
           <Route element={<ProtectedRoute adminOnly />}>
             <Route path="members" element={<Members />} />

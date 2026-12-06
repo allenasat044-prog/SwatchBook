@@ -84,4 +84,4 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- To change the invite code later:
---   update public.app_settings set value = 'new-code' where key = 'invite_code';
+  update public.app_settings set value = '12345' where key = 'invite_code';
