@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Design tokens. Light and dark values swap on the .dark class,
+   so components never need dark: variants. */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #141b2d;
+  --muted: #5b657d;
+  --rule: #d3d9e6;
+  --accent: #2f4bff;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+}
+.dark {
+  --bg: #0e1322;
+  --surface: #161d31;
+  --ink: #e7ebf5;
+  --muted: #8e99b3;
+  --rule: #262f47;
+  --accent: #7c8cff;
+  --accent-ink: #0e1322;
+  --danger: #ff8a80;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
