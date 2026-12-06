@@ -9,7 +9,7 @@ import TemplateCard from '../components/TemplateCard.jsx';
 const PAGE = 24;
 const NIL = '00000000-0000-0000-0000-000000000000';
 const SELECT =
-  'id, title, description, tags, screenshot_path, copy_count, category_id, author:profiles(name)';
+  'id, title, description, tags, screenshot_path, copy_count, category_id, has_code, author:profiles(name)';
 const SORTS = {
   newest: ['created_at', false],
   oldest: ['created_at', true],

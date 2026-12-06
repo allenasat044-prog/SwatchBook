@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { fetchCategories, pathName } from '../lib/categories.js';
 import { useFavorites } from '../lib/favorites.js';
 import { screenshotUrl } from '../lib/templates.js';
+import PreviewSection from '../components/PreviewSection.jsx';
 
 export default function TemplateDetail() {
   const { id } = useParams();
@@ -128,6 +129,8 @@ export default function TemplateDetail() {
           ))}
         </ul>
       )}
+
+      {t.code_html?.trim() && <PreviewSection code={t.code_html} id={t.id} />}
 
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3">

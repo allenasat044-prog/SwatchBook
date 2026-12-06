@@ -4,6 +4,8 @@ import { supabase } from '../supabase.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ALLOWED_IMAGES, LIMITS, isHttpUrl, parseTags, screenshotUrl } from '../lib/templates.js';
 import { buildTree, fetchCategories } from '../lib/categories.js';
+import { STARTER_SNIPPET, clearCodeCache } from '../lib/preview.js';
+import PreviewFrame from './PreviewFrame.jsx';
 
 const inputCls =
   'w-full rounded-md border border-rule bg-surface px-3 py-2.5 text-base placeholder:text-muted focus:border-accent';
@@ -39,6 +41,14 @@ export default function TemplateForm({ template }) {
   const [preview, setPreview] = useState(screenshotUrl(template?.screenshot_path));
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [previewCode, setPreviewCode] = useState('');
+
+  useEffect(() => {
+    if (!showPreview) return;
+    const timer = setTimeout(() => setPreviewCode(form.code_html), 500);
+    return () => clearTimeout(timer);
+  }, [showPreview, form.code_html]);
 
   useEffect(() => {
     fetchCategories().then((rows) => setCategories(buildTree(rows))).catch(() => {});
@@ -125,6 +135,7 @@ export default function TemplateForm({ template }) {
       if (editing && uploadedPath && template.screenshot_path) {
         await supabase.storage.from('screenshots').remove([template.screenshot_path]);
       }
+      if (editing) clearCodeCache(template.id);
       navigate('/templates');
     } catch (err) {
       if (uploadedPath) await supabase.storage.from('screenshots').remove([uploadedPath]);
@@ -189,9 +200,35 @@ export default function TemplateForm({ template }) {
       <Row
         id="code_html"
         label="Code"
-        hint="Optional. Plain HTML with Tailwind classes or CSS variables. It powers live previews in a later stage and is never run on this page."
+        hint="Optional. A full HTML page or a snippet, styled with Tailwind classes. It runs in an isolated preview: no network calls, and links and forms are switched off."
       >
         <textarea id="code_html" rows={10} className={`${inputCls} font-mono text-sm`} value={form.code_html} onChange={set('code_html')} spellCheck={false} />
+        <div className="mt-2 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={() => setForm({ ...form, code_html: STARTER_SNIPPET })}
+            disabled={Boolean(form.code_html.trim())}
+            className="rounded-md border border-rule px-3 py-1.5 text-sm hover:bg-rule/60 disabled:opacity-50"
+          >
+            Insert starter snippet
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowPreview((v) => !v)}
+            aria-pressed={showPreview}
+            className="rounded-md border border-rule px-3 py-1.5 text-sm hover:bg-rule/60"
+          >
+            {showPreview ? 'Hide live preview' : 'Show live preview'}
+          </button>
+        </div>
+        {showPreview &&
+          (previewCode.trim() ? (
+            <div className="mt-4">
+              <PreviewFrame code={previewCode} device="desktop" />
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-muted">Add some code to see it here.</p>
+          ))}
       </Row>
 
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}

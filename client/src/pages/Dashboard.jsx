@@ -6,7 +6,8 @@ const items = [
   { label: 'Invite-only signup with admin and member roles', done: true },
   { label: 'Add templates with prompt, link, screenshot and code', done: true },
   { label: 'Browse by category, search, save favorites and copy prompts', done: true },
-  { label: 'Live previews and the template playground', done: false },
+  { label: 'Live previews in a safe sandbox', done: true },
+  { label: 'Theme picker and the template playground', done: false },
 ];
 
 export default function Dashboard() {
