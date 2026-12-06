@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const items = [
   { label: 'Log in, log out and stay signed in', done: true },
   { label: 'Invite-only signup with admin and member roles', done: true },
-  { label: 'Upload templates with prompt, link, screenshot and code', done: false },
+  { label: 'Add templates with prompt, link, screenshot and code', done: true },
   { label: 'Browse by category and search', done: false },
   { label: 'Live previews and the template playground', done: false },
 ];
@@ -16,7 +17,16 @@ export default function Dashboard() {
       <h1 className="font-display text-3xl font-bold tracking-tight">
         Hi, {user.name.split(' ')[0]}
       </h1>
-      <p className="mt-2 text-muted">Your library has no templates yet.</p>
+      <p className="mt-2 text-muted">Save a design prompt, or see what your team has added.</p>
+
+      <div className="mt-6 flex gap-3">
+        <Link to="/templates/new" className="rounded-md bg-accent px-4 py-2.5 font-medium text-accent-ink">
+          Add template
+        </Link>
+        <Link to="/templates" className="rounded-md border border-rule px-4 py-2.5 hover:bg-rule/60">
+          View templates
+        </Link>
+      </div>
 
       <section className="mt-8 rounded-md border border-dashed border-rule p-6">
         <h2 className="font-display text-xl font-bold">What’s ready</h2>

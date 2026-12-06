@@ -35,7 +35,8 @@ export default function Layout() {
 
         <nav aria-label="Main" className="flex gap-1 overflow-x-auto md:flex-col">
           <NavLink to="/" end className={navClass}>Dashboard</NavLink>
-          <Soon>Browse</Soon>
+          <NavLink to="/templates" end className={navClass}>Templates</NavLink>
+          <NavLink to="/templates/new" className={navClass}>Add template</NavLink>
           <Soon>Playground</Soon>
           {user.role === 'admin' && (
             <NavLink to="/members" className={navClass}>Members</NavLink>
