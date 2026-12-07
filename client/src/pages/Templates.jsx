@@ -101,7 +101,7 @@ export default function Templates() {
     query.range(0, limit - 1).then(({ data, error, count }) => {
       if (cancelled) return;
       if (error) {
-        setError('Could not load templates. Refresh to try again.');
+        setError(`Could not load templates (${error.message}). If this mentions has_code, run stage4_preview.sql in Supabase.`);
       } else {
         setError('');
         setItems(data);

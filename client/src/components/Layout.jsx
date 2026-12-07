@@ -38,13 +38,13 @@ export default function Layout() {
           <NavLink to="/templates" end className={navClass}>Templates</NavLink>
           <NavLink to="/templates/new" className={navClass}>Add template</NavLink>
           <NavLink to="/themes" className={navClass}>Themes</NavLink>
-          <Soon>Playground</Soon>
+          <NavLink to="/playground" className={navClass}>Playground</NavLink>
           {user.role === 'admin' && (
             <NavLink to="/members" className={navClass}>Members</NavLink>
           )}
         </nav>
 
-        <div className="flex items-center justify-between gap-3 border-t border-rule pt-4 md:mt-auto">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4 md:mt-auto md:flex-col md:items-start">
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">{user.name}</p>
             <p className="text-xs text-muted">{user.role === 'admin' ? 'Admin' : 'Member'}</p>
@@ -52,14 +52,14 @@ export default function Layout() {
           <div className="flex gap-1.5">
             <button
               onClick={toggleTheme}
-              className="rounded-md border border-rule px-2.5 py-1.5 text-sm hover:bg-rule/60"
+              className="whitespace-nowrap rounded-md border border-rule px-2.5 py-1.5 text-sm hover:bg-rule/60"
               aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {dark ? 'Light' : 'Dark'}
             </button>
             <button
               onClick={logout}
-              className="rounded-md border border-rule px-2.5 py-1.5 text-sm hover:bg-rule/60"
+              className="whitespace-nowrap rounded-md border border-rule px-2.5 py-1.5 text-sm hover:bg-rule/60"
             >
               Log out
             </button>

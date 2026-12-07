@@ -5,13 +5,14 @@ import { DEVICES, buildSrcDoc } from '../lib/preview.js';
 export default function PreviewFrame({
   code,
   device = 'desktop',
+  size = null, // optional { w, h } overriding the device size
   dark = false,
   themeCss = '',
   bare = false,
   interactive = true,
   title = 'Template preview',
 }) {
-  const d = DEVICES[device] ?? DEVICES.desktop;
+  const d = size ?? DEVICES[device] ?? DEVICES.desktop;
   const wrapRef = useRef(null);
   const [avail, setAvail] = useState(0);
   const doc = useMemo(() => buildSrcDoc(code, { dark, themeCss }), [code, dark, themeCss]);

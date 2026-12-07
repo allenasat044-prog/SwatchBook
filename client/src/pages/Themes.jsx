@@ -68,7 +68,7 @@ export default function Themes() {
       .order('is_preset', { ascending: false })
       .order('name')
       .then(({ data, error }) => {
-        if (error) setError('Could not load themes. Check that stage5_themes.sql has been run.');
+        if (error) setError(`Could not load themes (${error.message}). Check that stage5_themes.sql has been run.`);
         else setThemes(data);
         setLoading(false);
       });
