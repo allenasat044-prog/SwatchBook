@@ -7,6 +7,8 @@ import Dashboard from './pages/Dashboard.jsx';
 import Templates from './pages/Templates.jsx';
 import TemplateDetail from './pages/TemplateDetail.jsx';
 import PreviewPage from './pages/PreviewPage.jsx';
+import Themes from './pages/Themes.jsx';
+import ThemeEditor from './pages/ThemeEditor.jsx';
 import NewTemplate from './pages/NewTemplate.jsx';
 import EditTemplate from './pages/EditTemplate.jsx';
 import Members from './pages/Members.jsx';
@@ -27,6 +29,9 @@ export default function App() {
           <Route path="templates/new" element={<NewTemplate />} />
           <Route path="templates/:id" element={<TemplateDetail />} />
           <Route path="templates/:id/preview" element={<PreviewPage />} />
+          <Route path="themes" element={<Themes />} />
+          <Route path="themes/new" element={<ThemeEditor />} />
+          <Route path="themes/:id/edit" element={<ThemeEditor />} />
           <Route path="templates/:id/edit" element={<EditTemplate />} />
           <Route element={<ProtectedRoute adminOnly />}>
             <Route path="members" element={<Members />} />

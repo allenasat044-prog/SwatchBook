@@ -7,7 +7,8 @@ const items = [
   { label: 'Add templates with prompt, link, screenshot and code', done: true },
   { label: 'Browse by category, search, save favorites and copy prompts', done: true },
   { label: 'Live previews in a safe sandbox', done: true },
-  { label: 'Theme picker and the template playground', done: false },
+  { label: 'Themes: design tokens with a live theme picker', done: true },
+  { label: 'The template playground (mix templates into one kit)', done: false },
 ];
 
 export default function Dashboard() {

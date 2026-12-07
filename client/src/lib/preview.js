@@ -1,4 +1,5 @@
 import { supabase } from '../supabase.js';
+import { DEFAULT_TOKENS, HELPER_CSS, themeToCss } from './themes.js';
 
 export const TAILWIND_SRC = 'https://cdn.tailwindcss.com/3.4.17';
 
@@ -6,6 +7,7 @@ export const DEVICES = {
   desktop: { label: 'Desktop', w: 1280, h: 800 },
   tablet: { label: 'Tablet', w: 768, h: 1024 },
   mobile: { label: 'Mobile', w: 390, h: 780 },
+  card: { label: 'Card', w: 640, h: 420 }, // small sample frames, not in the device toggle
 };
 
 export const STARTER_SNIPPET = `<div class="min-h-screen bg-slate-50 p-8 font-sans text-slate-900 dark:bg-slate-900 dark:text-slate-100">
@@ -33,9 +35,9 @@ const CSP = [
 ].join('; ');
 
 function headHtml(themeCss) {
-  const theme = themeCss
-    ? `<style id="sb-theme">${String(themeCss).replace(/<\/(style)/gi, '<\\/$1')}</style>`
-    : '';
+  // Always define the sb- tokens and helper classes; a chosen theme replaces the default values.
+  const css = themeCss || themeToCss(DEFAULT_TOKENS);
+  const theme = `<style id="sb-theme">${String(css).replace(/<\/(style)/gi, '<\\/$1')}\n${HELPER_CSS}</style>`;
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">

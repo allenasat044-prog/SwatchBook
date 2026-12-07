@@ -200,7 +200,7 @@ export default function TemplateForm({ template }) {
       <Row
         id="code_html"
         label="Code"
-        hint="Optional. A full HTML page or a snippet, styled with Tailwind classes. It runs in an isolated preview: no network calls, and links and forms are switched off."
+        hint="Optional. A full HTML page or a snippet, styled with Tailwind classes. It runs in an isolated preview: no network calls, and links and forms are switched off. To follow themes, add the sb- classes listed on the Themes page."
       >
         <textarea id="code_html" rows={10} className={`${inputCls} font-mono text-sm`} value={form.code_html} onChange={set('code_html')} spellCheck={false} />
         <div className="mt-2 flex flex-wrap gap-3">

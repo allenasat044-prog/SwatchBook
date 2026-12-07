@@ -37,6 +37,7 @@ export default function Layout() {
           <NavLink to="/" end className={navClass}>Dashboard</NavLink>
           <NavLink to="/templates" end className={navClass}>Templates</NavLink>
           <NavLink to="/templates/new" className={navClass}>Add template</NavLink>
+          <NavLink to="/themes" className={navClass}>Themes</NavLink>
           <Soon>Playground</Soon>
           {user.role === 'admin' && (
             <NavLink to="/members" className={navClass}>Members</NavLink>
