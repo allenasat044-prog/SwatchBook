@@ -40,3 +40,7 @@ Register at /register with your invite code. The first account becomes the admin
 4. As admin, promote that account on the Members page.
 5. Visit /nope for the 404, and /members while logged out to be sent to login.
 6. Toggle Dark, refresh: the theme stays.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/allenasat044-prog/assets/main/gifs/sup.gif" width="100%" height="250" alt="Banner">
+</p>
