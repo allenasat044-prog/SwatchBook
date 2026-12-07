@@ -1,4 +1,8 @@
 # Swatchbook (working title)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/allenasat044-prog/assets/main/gifs/gh.gif" width="100%" height="250" alt="Banner">
+</p>
+
 
 Private UI/UX prompt and template library. **Stage 1 (Supabase version): auth and app shell.**
 Stack: React + Vite + Tailwind v4 on the front, Supabase (Postgres, Auth, Storage) as the whole backend. There is no Express server.
