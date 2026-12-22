@@ -9,7 +9,7 @@ import TemplateCard from '../components/TemplateCard.jsx';
 const PAGE = 24;
 const NIL = '00000000-0000-0000-0000-000000000000';
 const SELECT =
-  'id, title, description, tags, screenshot_path, copy_count, category_id, has_code, author:profiles!author_id(name)';
+  'id, title, description, tags, screenshot_path, copy_count, category_id, has_code, preview_path, author:profiles!author_id(name)';
 const SORTS = {
   newest: ['created_at', false],
   oldest: ['created_at', true],
@@ -101,7 +101,7 @@ export default function Templates() {
     query.range(0, limit - 1).then(({ data, error, count }) => {
       if (cancelled) return;
       if (error) {
-        setError(`Could not load templates (${error.message}). If this mentions has_code, run stage4_preview.sql in Supabase.`);
+        setError(`Could not load templates (${error.message}). If this mentions preview_path, run stage9_video.sql in Supabase.`);
       } else {
         setError('');
         setItems(data);

@@ -1,35 +1,20 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { screenshotUrl } from '../lib/templates.js';
-import { getCode } from '../lib/preview.js';
-import PreviewFrame from './PreviewFrame.jsx';
+import PreviewVideo from './PreviewVideo.jsx';
 
 export default function TemplateCard({ t, categoryPath, isFav, onToggleFav, onTag }) {
-  const [hover, setHover] = useState(false);
-  const [code, setCode] = useState('');
-
-  // Hover for a moment on a card with code to see it live.
-  useEffect(() => {
-    if (!hover || !t.has_code) return;
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      getCode(t.id).then((c) => !cancelled && setCode(c));
-    }, 350);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [hover, t.id, t.has_code]);
-
   return (
     <article className="flex flex-col overflow-hidden rounded-md border border-rule bg-surface">
-      <div
-        className="relative"
-        onMouseEnter={() => setHover(true)}
-        onMouseLeave={() => setHover(false)}
-      >
+      <div className="relative">
         <Link to={`/templates/${t.id}`} aria-label={`Open ${t.title}`}>
-          {t.screenshot_path ? (
+          {t.preview_path ? (
+            <PreviewVideo
+              path={t.preview_path}
+              poster={screenshotUrl(t.screenshot_path)}
+              title={`Preview of ${t.title}`}
+              className="aspect-video w-full border-b border-rule object-cover"
+            />
+          ) : t.screenshot_path ? (
             <img
               src={screenshotUrl(t.screenshot_path)}
               alt={`Screenshot of ${t.title}`}
@@ -38,22 +23,11 @@ export default function TemplateCard({ t, categoryPath, isFav, onToggleFav, onTa
             />
           ) : (
             <div className="grid aspect-video w-full place-items-center border-b border-rule bg-rule/40 text-sm text-muted">
-              {t.has_code ? 'Hover to preview' : 'No screenshot'}
+              No preview
             </div>
           )}
         </Link>
 
-        {hover && code && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 aspect-video overflow-hidden border-b border-rule bg-white">
-            <PreviewFrame code={code} bare interactive={false} title={`Live preview of ${t.title}`} />
-          </div>
-        )}
-
-        {t.has_code && (
-          <span className="absolute left-2 top-2 rounded bg-accent px-1.5 py-0.5 text-xs font-medium text-accent-ink">
-            Live preview
-          </span>
-        )}
         <button
           onClick={() => onToggleFav(t.id)}
           aria-pressed={isFav}

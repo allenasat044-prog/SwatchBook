@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { fetchCategories, pathName } from '../lib/categories.js';
 import { useFavorites } from '../lib/favorites.js';
 import { screenshotUrl } from '../lib/templates.js';
-import PreviewSection from '../components/PreviewSection.jsx';
+import PreviewVideo from '../components/PreviewVideo.jsx';
 
 export default function TemplateDetail() {
   const { id } = useParams();
@@ -74,6 +74,7 @@ export default function TemplateDetail() {
       setError('Could not delete that template.');
       return;
     }
+    if (t.preview_path) await supabase.storage.from('previews').remove([t.preview_path]);
     if (t.screenshot_path) await supabase.storage.from('screenshots').remove([t.screenshot_path]);
     navigate('/templates');
   };
@@ -119,7 +120,14 @@ export default function TemplateDetail() {
 
       {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
 
-      {t.screenshot_path && (
+      {t.preview_path ? (
+        <PreviewVideo
+          path={t.preview_path}
+          poster={screenshotUrl(t.screenshot_path)}
+          title={`Preview of ${t.title}`}
+          className="mt-6 w-full rounded-md border border-rule"
+        />
+      ) : t.screenshot_path && (
         <img
           src={screenshotUrl(t.screenshot_path)}
           alt={`Screenshot of ${t.title}`}
@@ -143,8 +151,6 @@ export default function TemplateDetail() {
           ))}
         </ul>
       )}
-
-      {t.code_html?.trim() && <PreviewSection code={t.code_html} id={t.id} />}
 
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3">

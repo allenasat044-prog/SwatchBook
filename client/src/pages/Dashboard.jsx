@@ -7,7 +7,7 @@ const items = [
   { label: 'Invite-only signup with admin and member roles', done: true },
   { label: 'Add templates with prompt, link, screenshot and code', done: true },
   { label: 'Browse by category, search, save favorites and copy prompts', done: true },
-  { label: 'Live previews in a safe sandbox', done: true },
+  { label: 'Looping video previews', done: true },
   { label: 'Themes: design tokens with a live theme picker', done: true },
   { label: 'The playground: mix a theme and templates into one kit with a master prompt', done: true },
   { label: 'Link checker bot for reference links', done: true },

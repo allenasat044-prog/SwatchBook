@@ -6,7 +6,6 @@ import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Templates from './pages/Templates.jsx';
 import TemplateDetail from './pages/TemplateDetail.jsx';
-import PreviewPage from './pages/PreviewPage.jsx';
 import Playground from './pages/Playground.jsx';
 import KitBuilder from './pages/KitBuilder.jsx';
 import Themes from './pages/Themes.jsx';
@@ -30,7 +29,6 @@ export default function App() {
           <Route path="templates" element={<Templates />} />
           <Route path="templates/new" element={<NewTemplate />} />
           <Route path="templates/:id" element={<TemplateDetail />} />
-          <Route path="templates/:id/preview" element={<PreviewPage />} />
           <Route path="playground" element={<Playground />} />
           <Route path="playground/new" element={<KitBuilder />} />
           <Route path="playground/:id" element={<KitBuilder />} />
