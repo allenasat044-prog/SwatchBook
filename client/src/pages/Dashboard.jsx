@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import BrokenLinks from '../components/BrokenLinks.jsx';
 
 const items = [
   { label: 'Log in, log out and stay signed in', done: true },
@@ -9,6 +10,7 @@ const items = [
   { label: 'Live previews in a safe sandbox', done: true },
   { label: 'Themes: design tokens with a live theme picker', done: true },
   { label: 'The playground: mix a theme and templates into one kit with a master prompt', done: true },
+  { label: 'Link checker bot for reference links', done: true },
   { label: 'Polish, speed and going online', done: false },
 ];
 
@@ -30,6 +32,8 @@ export default function Dashboard() {
           View templates
         </Link>
       </div>
+
+      <BrokenLinks />
 
       <section className="mt-8 rounded-md border border-dashed border-rule p-6">
         <h2 className="font-display text-xl font-bold">What’s ready</h2>

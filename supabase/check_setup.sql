@@ -7,4 +7,5 @@ union all select 'stage4_preview.sql: has_code column', exists (
   where table_schema = 'public' and table_name = 'templates' and column_name = 'has_code')
 union all select 'stage4_preview.sql: members can read templates', has_table_privilege('authenticated', 'public.templates', 'select')
 union all select 'stage5_themes.sql: themes table', to_regclass('public.themes') is not null
-union all select 'stage6_playground.sql: kits table', to_regclass('public.kits') is not null;
+union all select 'stage6_playground.sql: kits table', to_regclass('public.kits') is not null
+union all select 'stage8_links.sql: link_checks table', to_regclass('public.link_checks') is not null;

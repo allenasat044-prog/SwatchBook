@@ -18,6 +18,13 @@ export default function TemplateDetail() {
   const [loading, setLoading] = useState(true);
   const [copyState, setCopyState] = useState('idle');
   const [error, setError] = useState('');
+  const [link, setLink] = useState(null);
+
+  useEffect(() => {
+    setLink(null);
+    supabase.from('link_checks').select('url, state, checked_at').eq('template_id', id).maybeSingle()
+      .then(({ data }) => setLink(data));
+  }, [id]);
 
   useEffect(() => {
     setLoading(true);
@@ -94,6 +101,13 @@ export default function TemplateDetail() {
           <a href={t.reference_url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline">
             Open reference
           </a>
+        )}
+        {link && link.url === t.reference_url && (
+          <span className={link.state === 'broken' ? 'text-danger' : 'text-muted'}>
+            {{ ok: 'Link working', broken: 'Link broken', unsure: 'Could not verify link' }[link.state]}
+            {' · checked '}
+            {new Date(link.checked_at).toLocaleDateString()}
+          </span>
         )}
         {canEdit && (
           <>
