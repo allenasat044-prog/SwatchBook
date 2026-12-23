@@ -11,6 +11,7 @@ const items = [
   { label: 'Themes: design tokens with a live theme picker', done: true },
   { label: 'The playground: mix a theme and templates into one kit with a master prompt', done: true },
   { label: 'Link checker bot for reference links', done: true },
+  { label: 'Comments and Most discussed sorting', done: true },
   { label: 'Polish, speed and going online', done: false },
 ];
 

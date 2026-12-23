@@ -11,4 +11,5 @@ union all select 'stage6_playground.sql: kits table', to_regclass('public.kits')
 union all select 'stage8_links.sql: link_checks table', to_regclass('public.link_checks') is not null
 union all select 'stage9_video.sql: preview_path column', exists (
   select 1 from information_schema.columns
-  where table_schema = 'public' and table_name = 'templates' and column_name = 'preview_path');
+  where table_schema = 'public' and table_name = 'templates' and column_name = 'preview_path')
+union all select 'stage10_comments.sql: comments table', to_regclass('public.comments') is not null;

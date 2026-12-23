@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { fetchCategories, pathName } from '../lib/categories.js';
 import { useFavorites } from '../lib/favorites.js';
 import { screenshotUrl } from '../lib/templates.js';
+import Comments from '../components/Comments.jsx';
 import PreviewVideo from '../components/PreviewVideo.jsx';
 
 export default function TemplateDetail() {
@@ -179,6 +180,8 @@ export default function TemplateDetail() {
           <pre className="max-h-96 overflow-auto border-t border-rule p-4 font-mono text-sm">{t.code_html}</pre>
         </details>
       )}
+
+      <Comments templateId={t.id} />
     </article>
   );
 }

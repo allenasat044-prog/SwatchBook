@@ -15,6 +15,7 @@ const SORTS = {
   oldest: ['created_at', true],
   copied: ['copy_count', false],
   az: ['title', true],
+  discussed: ['comment_count', false],
 };
 
 export default function Templates() {
@@ -96,7 +97,7 @@ export default function Templates() {
 
     const [col, asc] = SORTS[sort];
     query = query.order(col, { ascending: asc });
-    if (col === 'copy_count') query = query.order('created_at', { ascending: false });
+    if (col.endsWith('_count')) query = query.order('created_at', { ascending: false });
 
     query.range(0, limit - 1).then(({ data, error, count }) => {
       if (cancelled) return;
@@ -157,6 +158,7 @@ export default function Templates() {
           <option value="oldest">Oldest</option>
           <option value="copied">Most copied</option>
           <option value="az">A to Z</option>
+          <option value="discussed">Most discussed</option>
         </select>
 
         <button
